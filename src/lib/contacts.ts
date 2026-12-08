@@ -1,20 +1,12 @@
-/** Укажите рабочий номер для РФ в .env: VITE_SITE_PHONE_E164 и VITE_SITE_PHONE_DISPLAY */
-const phoneE164 =
-  (import.meta.env.VITE_SITE_PHONE_E164 as string | undefined)?.replace(/\s/g, "") ?? "+74951234567";
-const phoneDisplay =
-  (import.meta.env.VITE_SITE_PHONE_DISPLAY as string | undefined) ?? "+7 (495) 123-45-67";
+/** Номер для звонков на сайте РФ (шапка, подвал, кнопки «Позвонить»). */
+export const SITE_PHONE_E164 = "+79168725631";
+export const SITE_PHONE_DISPLAY = "+7 (916) 872-56-31";
 
-export const SITE_PHONE_E164 = phoneE164;
-export const SITE_PHONE_DISPLAY = phoneDisplay;
-
-const telegramHandle =
-  (import.meta.env.VITE_TELEGRAM_URL as string | undefined) ??
-  `https://t.me/${phoneE164.replace(/\D/g, "")}`;
-
-const instagramUrl =
-  (import.meta.env.VITE_INSTAGRAM_URL as string | undefined) ?? "https://www.instagram.com/krasimoknaru/";
-const instagramHint =
-  (import.meta.env.VITE_INSTAGRAM_HANDLE as string | undefined) ?? "@krasimoknaru";
+/**
+ * Контакты как на krasimokna.by. Отличается только номер для звонка выше.
+ * Заявки с форм уходят в тот же Telegram-бот (см. telegram-bot.ts).
+ */
+const MESSENGER_PHONE_E164 = "+375295769395";
 
 export type SocialLink = {
   id: "instagram" | "telegram" | "viber";
@@ -23,25 +15,23 @@ export type SocialLink = {
   hint: string;
 };
 
-const viberNumber = encodeURIComponent(phoneE164);
-
 export const socialLinks: SocialLink[] = [
   {
     id: "instagram",
     label: "Instagram",
-    href: instagramUrl,
-    hint: instagramHint,
+    href: "https://www.instagram.com/krasimoknaby/",
+    hint: "@krasimoknaby",
   },
   {
     id: "telegram",
     label: "Telegram",
-    href: telegramHandle,
+    href: `https://t.me/${MESSENGER_PHONE_E164}`,
     hint: "Написать в Telegram",
   },
   {
     id: "viber",
     label: "Viber",
-    href: `viber://chat?number=${viberNumber}`,
+    href: `viber://chat?number=${encodeURIComponent(MESSENGER_PHONE_E164)}`,
     hint: "Написать в Viber",
   },
 ];
